@@ -1,4 +1,3 @@
-import java.lang.reflect.Array;
 
 public class Product {
 
@@ -117,8 +116,5 @@ public class Product {
     System.out.printf("Quantity Needed: %d \n", getQuantityNeeded());
     System.out.printf("Special Instructions: %s \n", getNotes());
   }
-
-
-
 
 }
