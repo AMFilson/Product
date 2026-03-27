@@ -7,23 +7,29 @@ public class Main {
    * Name: Main
    * Author:Andrew Filson
    * Date: Mar 27th 2026
-   * Desc: a simulated Store cataloguing system where all objects are created and tested
+   * Desc: a simulated Store cataloguing system where all objects are created and
+   * tested
    */
-
-
 
   public static void main(String[] args) {
     Scanner universalInput = new Scanner(System.in);
-    /*Testing code will be placed here. It will be replaced with the full code later for the program*/
+    /*
+     * Testing code will be placed here. It will be replaced with the full code
+     * later for the program
+     */
 
-    /*A while loop starts the program until it is cancelled
-    * It will display a main menu that allows the user to create,edit,remove or display products
-    * Each menu item will lead to a function that will either be kept in main or a different file
-    * (They will be in main for now) */
+    /*
+     * A while loop starts the program until it is cancelled
+     * It will display a main menu that allows the user to create,edit,remove or
+     * display products
+     * Each menu item will lead to a function that will either be kept in main or a
+     * different file
+     * (They will be in main for now)
+     */
     boolean startProgram = true;
     int menuChoice;
-    /*for storing created products to display and find*/
-    ArrayList<String> productsCreated = new ArrayList<>();
+    /* for storing created products to display and find */
+    ArrayList<Product> productsCreated = new ArrayList<>();
 
     while (startProgram) {
       System.out.println("Welcome to Rosa's Resources & Produce Kiosk System!");
@@ -43,34 +49,114 @@ public class Main {
         menuChoice = Integer.parseInt(needInput);
 
         switch (menuChoice) {
+          /*
+           * What a freaking MESS this needs to be its own file because genuinely wtf is
+           * this bro, this was not supposed to be this long
+           */
           case 1:
-            System.out.println("Please enter in the ProductID / SKU: ");
-            int productIDConfirm;
-            String productID = universalInput.nextLine();
-            try {
-              productIDConfirm = Integer.parseInt(productID);
-              System.out.println("Please enter in the Product Name: ");
-              String productName = universalInput.nextLine();
-              System.out.println("Please enter in the Product UnitCost: ");
-              double productUnitCost = universalInput.nextDouble();
-              System.out.println("Please enter in the Product Price: ");
-              double productPrice = universalInput.nextDouble();
-              System.out.println("Please enter in the Product Quantity in-store: ");
-              int productQuantity = universalInput.nextInt();
-              System.out.println("Please enter in the Product Order Quantity: ");
-              int orderQuantity = universalInput.nextInt();
-            } catch (NumberFormatException e) {
-              System.out.println("Error: Invalid input. Please enter a valid sequence of whole numbers.");
+            int productID = 0;
+            boolean needInput2 = true;
+            while (needInput2) {
+              try {
+                System.out.println("Please enter in the ProductID / SKU: ");
+                productID = Integer.parseInt(universalInput.nextLine());
+                needInput2 = false;
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid ID. Please enter a whole number.");
+              }
             }
+
+            System.out.println("Please enter in the Product Name: ");
+            String productName = universalInput.nextLine();
+
+            needInput2 = true;
+            double productUnitCost = -1;
+            while (needInput2) {
+              try {
+                System.out.println("Please enter in the Product Unit Cost (do not include $): ");
+                productUnitCost = Double.parseDouble(universalInput.nextLine());
+                if (productUnitCost >= 0) {
+                  needInput2 = false;
+                } else {
+                  System.out.println("Error: Unit Cost must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a decimal or whole number.");
+              }
+            }
+
+            needInput2 = true;
+            double productPrice = -1;
+            while (needInput2) {
+              try {
+                System.out.println("Please enter in the Product Price (do not include $): ");
+                productPrice = Double.parseDouble(universalInput.nextLine());
+                if (productPrice >= 0) {
+                  needInput2 = false;
+                } else {
+                  System.out.println("Error: Price must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a decimal or whole number.");
+              }
+            }
+
+            needInput2 = true;
+            int productQuantity = -1;
+            while (needInput2) {
+              try {
+                System.out.println("Please enter in the Product Quantity in-store (0 or greater): ");
+                productQuantity = Integer.parseInt(universalInput.nextLine());
+                if (productQuantity >= 0) {
+                  needInput2 = false;
+                } else {
+                  System.out.println("Error: Quantity must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a whole number.");
+              }
+            }
+
+            needInput2 = true;
+            int orderQuantity = -1;
+            while (needInput2) {
+              try {
+                System.out.println("Please enter in the Product Order Quantity (0 or greater): ");
+                orderQuantity = Integer.parseInt(universalInput.nextLine());
+                if (orderQuantity >= 0) {
+                  needInput2 = false;
+                } else {
+                  System.out.println("Error: Order Quantity must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a whole number.");
+              }
+            }
+
+            System.out.println("Please enter in any notes or instructions you may have: ");
+            String notes = universalInput.nextLine();
+
+            // Create the dynamic Product object
+            Product newProduct = new Product(productID, productName, productUnitCost,
+                productPrice, productQuantity, orderQuantity, notes);
+
+            // Add to the list
+            productsCreated.add(newProduct);
+            System.out.println("\nProduct created successfully!");
+            newProduct.displayInfo();
+            break;
+
+          case 7:
+            System.out.println("Ending Program...");
+            System.exit(0);
+          default:
+            break;
 
         }
       } catch (NumberFormatException e) {
         System.out.println("Error: Invalid input. Please enter a valid whole number.");
       }
     }
-
-
-
 
   }
 }
