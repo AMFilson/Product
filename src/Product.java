@@ -1,3 +1,5 @@
+import java.lang.reflect.Array;
+
 public class Product {
 
   /*
@@ -87,12 +89,15 @@ public class Product {
   }
 
   /*Build a toString method to display the details of a product in a non-linear format*/
-  public String toString(){
+  /*had to rename toString to display info to avoid any conflicts with java libraries*/
+  public void displayInfo(){
     System.out.printf("SKU: %d \n", getProductId());
-    System.out.printf("SKU: %s \n", getName());
-    System.out.printf("SKU: %s \n", getPrice());
-    System.out.printf("SKU: %s \n", getQuantity());
-    System.out.printf("SKU: %s \n", getNotes());
+    System.out.printf("Product Name: %s \n", getName());
+    System.out.printf("Unit Cost: %.2f \n", getUnitCost());
+    System.out.printf("Sale Price: %.2f \n", getPrice());
+    System.out.printf("Quantity on Hand: %d \n", getQuantity());
+    System.out.printf("Quantity Needed: %d \n", getQuantityNeeded());
+    System.out.printf("Special Instructions: %s \n", getNotes());
   }
 
 
