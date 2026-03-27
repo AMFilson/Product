@@ -11,8 +11,10 @@ public class Main {
    * tested
    */
 
+  public static Scanner universalInput = new Scanner(System.in);
+
   public static void main(String[] args) {
-    Scanner universalInput = new Scanner(System.in);
+
     /*
      * Testing code will be placed here. It will be replaced with the full code
      * later for the program
@@ -52,6 +54,8 @@ public class Main {
           /*
            * What a freaking MESS this needs to be its own file because genuinely wtf is
            * this bro, this was not supposed to be this long
+           * opted to avoid a series of nested while loops for this case, so I don't have to keep
+           * scrolling to see the code
            */
           case 1:
             int productID = 0;
@@ -144,11 +148,19 @@ public class Main {
             productsCreated.add(newProduct);
             System.out.println("\nProduct created successfully!");
             newProduct.displayInfo();
+            System.out.println("Please press enter to return to the main menu");
+            universalInput.nextLine();
+            break;
+          case 6:
+            displayAllProducts(productsCreated);
+            System.out.println("Please press enter to return to the main menu");
+            universalInput.nextLine();
             break;
 
           case 7:
             System.out.println("Ending Program...");
             System.exit(0);
+
           default:
             break;
 
@@ -158,5 +170,18 @@ public class Main {
       }
     }
 
+  }
+
+  /* Function to display all items in the arraylist productsCreated */
+  public static void displayAllProducts(ArrayList<Product> products) {
+    if (products.isEmpty()) {
+      System.out.println("\nNo products available to show, please create a product then try again");
+    } else {
+      System.out.println("\n--- Current Inventory ---");
+      for (Product eachElement : products) {
+        eachElement.displayInfo();
+        System.out.println("-------------------------");
+      }
+    }
   }
 }
