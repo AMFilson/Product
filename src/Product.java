@@ -57,7 +57,11 @@ public class Product {
   }
 
   public void setUnitCost(double unitCost) {
-    this.unitCost = unitCost;
+    if (unitCost >= 0) {
+      this.unitCost = unitCost;
+    } else {
+      throw new IllegalArgumentException("Invalid Unit Cost: must be 0 or greater");
+    }
   }
 
   public double getPrice() {
@@ -65,12 +69,22 @@ public class Product {
   }
   public void setPrice(double price) {
     this.price = price;
+    if (price >= 0) {
+      this.price = price;
+    } else {
+      throw new IllegalArgumentException("Invalid Price: must be 0 or greater");
+    }
   }
+
   public int getQuantity() {
     return quantity;
   }
   public void setQuantity(int quantity) {
-    this.quantity = quantity;
+    if (quantity >= 0) {
+      this.quantity = quantity;
+    } else  {
+      throw new IllegalArgumentException("Invalid Quantity: must be 0 or greater");
+    }
   }
 
   public int getQuantityNeeded() {
@@ -78,7 +92,11 @@ public class Product {
   }
 
   public void setQuantityNeeded(int quantityNeeded) {
-    this.quantityNeeded = quantityNeeded;
+    if (quantityNeeded >= 0) {
+      this.quantityNeeded = quantityNeeded;
+    } else {
+      throw new IllegalArgumentException("Invalid Quantity Needed: must be 0 or greater");
+    }
   }
 
   public String getNotes() {
