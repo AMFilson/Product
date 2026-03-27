@@ -93,8 +93,8 @@ public class Product {
   public void displayInfo(){
     System.out.printf("SKU: %d \n", getProductId());
     System.out.printf("Product Name: %s \n", getName());
-    System.out.printf("Unit Cost: %.2f \n", getUnitCost());
-    System.out.printf("Sale Price: %.2f \n", getPrice());
+    System.out.printf("Unit Cost: $%.2f \n", getUnitCost());
+    System.out.printf("Sale Price: $%.2f \n", getPrice());
     System.out.printf("Quantity on Hand: %d \n", getQuantity());
     System.out.printf("Quantity Needed: %d \n", getQuantityNeeded());
     System.out.printf("Special Instructions: %s \n", getNotes());
