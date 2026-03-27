@@ -23,5 +23,16 @@ public class Product {
     this.category = category;
   }
 
+  /*Build getters and setters for each property defined for the Product parent class*/
+  /*get productID, for getters ensure return type matches property*/
+
+  /*set product ID and so on, for setters ensure return type is void*/
+
+
+
+  /*Build a toString method to display the details of a product in a non-linear format*/
+
+
+
 
 }
