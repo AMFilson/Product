@@ -16,4 +16,27 @@ public class PerishableProduct extends Product {
     this.ExpiryDate = expiryDate;
   }
 
+  //Getter for expiry date
+  public String getExpiryDate() {
+    return ExpiryDate;
+  }
+  //Setter for expiry date
+  public void setExpiryDate(String expiryDate) {
+    this.ExpiryDate = expiryDate;
+  }
+
+  @Override
+  public void displayInfo() {
+    {
+      System.out.printf("SKU: %d \n", getProductId());
+      System.out.printf("Product Name: %s \n", getName());
+      System.out.printf("Unit Cost: $%.2f \n", getUnitCost());
+      System.out.printf("Sale Price: $%.2f \n", getPrice());
+      System.out.printf("Quantity on Hand: %d \n", getQuantity());
+      System.out.printf("Quantity Needed: %d \n", getQuantityNeeded());
+      System.out.printf("Special Instructions: %s \n", getNotes());
+      System.out.printf("Expiry Date: %s", ExpiryDate);
+    }
+  }
+
 }
