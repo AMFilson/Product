@@ -35,7 +35,7 @@ public class PerishableProduct extends Product {
       System.out.printf("Quantity on Hand: %d \n", getQuantity());
       System.out.printf("Quantity Needed: %d \n", getQuantityNeeded());
       System.out.printf("Special Instructions: %s \n", getNotes());
-      System.out.printf("Expiry Date: %s", ExpiryDate);
+      System.out.printf("Expiry Date: %s", getExpiryDate());
     }
   }
 
