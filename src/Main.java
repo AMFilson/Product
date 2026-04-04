@@ -151,6 +151,107 @@ public class Main {
             System.out.println("Please press enter to return to the main menu");
             universalInput.nextLine();
             break;
+
+          case 2:
+            int productID2 = 0;
+            boolean needInput3 = true;
+            while (needInput3) {
+              try {
+                System.out.println("Please enter in the ProductID / SKU: ");
+                productID = Integer.parseInt(universalInput.nextLine());
+                needInput3 = false;
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid ID. Please enter a whole number.");
+              }
+            }
+
+            System.out.println("Please enter in the Product Name: ");
+            String productName2 = universalInput.nextLine();
+
+            needInput3 = true;
+            double productUnitCost2 = -1;
+            while (needInput3) {
+              try {
+                System.out.println("Please enter in the Product Unit Cost (do not include $): ");
+                productUnitCost2 = Double.parseDouble(universalInput.nextLine());
+                if (productUnitCost2 >= 0) {
+                  needInput3 = false;
+                } else {
+                  System.out.println("Error: Unit Cost must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a decimal or whole number.");
+              }
+            }
+
+            needInput3 = true;
+            double productPrice2 = -1;
+            while (needInput3) {
+              try {
+                System.out.println("Please enter in the Product Price (do not include $): ");
+                productPrice2 = Double.parseDouble(universalInput.nextLine());
+                if (productPrice2 >= 0) {
+                  needInput3 = false;
+                } else {
+                  System.out.println("Error: Price must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a decimal or whole number.");
+              }
+            }
+
+            needInput3 = true;
+            int productQuantity2 = -1;
+            while (needInput3) {
+              try {
+                System.out.println("Please enter in the Product Quantity in-store (0 or greater): ");
+                productQuantity2 = Integer.parseInt(universalInput.nextLine());
+                if (productQuantity2 >= 0) {
+                  needInput3 = false;
+                } else {
+                  System.out.println("Error: Quantity must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a whole number.");
+              }
+            }
+
+            needInput3 = true;
+            int orderQuantity2 = -1;
+            while (needInput3) {
+              try {
+                System.out.println("Please enter in the Product Order Quantity (0 or greater): ");
+                orderQuantity2 = Integer.parseInt(universalInput.nextLine());
+                if (orderQuantity2 >= 0) {
+                  needInput3 = false;
+                } else {
+                  System.out.println("Error: Order Quantity must be 0 or greater.");
+                }
+              } catch (NumberFormatException e) {
+                System.out.println("Error: Invalid number. Please enter a whole number.");
+              }
+            }
+
+
+            System.out.println("Please enter in any notes or instructions you may have: ");
+            String notes2 = universalInput.nextLine();
+
+            System.out.println("Please enter in the expiry date as string or numbers: ");
+            String expiryDate = universalInput.nextLine();
+
+            // Create the dynamic Product object
+            PerishableProduct newPerishableProduct = new PerishableProduct(productID2, productName2, productUnitCost2,
+                productPrice2, productQuantity2, orderQuantity2, notes2, expiryDate);
+
+            // Add to the list
+            productsCreated.add(newPerishableProduct);
+            System.out.println("\nProduct created successfully!");
+            newPerishableProduct.displayInfo();
+
+            System.out.println("Please press enter to return to the main menu");
+            universalInput.nextLine();
+            break;
+
           case 6:
             displayAllProducts(productsCreated);
             System.out.println("Please press enter to return to the main menu");
